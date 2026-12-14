@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8fb">
+<title>口袋打工人 · 值班台</title>
+<link rel="icon" href="/cat.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/tickets.css">
+<script defer src="/studio.js"></script>
+<script defer src="/app.js"></script>
+<script defer src="/tickets.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites">
+ <symbol id="ticketIcon" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 0 0-4V6a1 1 0 0 1 1-1zM15 6v2m0 3v2m0 3v2"/></symbol>
+ <symbol id="ticketPlus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="ticketOut" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="ticketBell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7zM10 20q2 2 4 0M12 2v2"/></symbol>
+ <symbol id="dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/><rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/></symbol>
+ <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v5h5M3 9a9 9 0 1 1 .6 7M12 7v5l3 2"/></symbol>
+ <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></symbol>
+ <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.8v5.4l3.4 2.1"/></symbol>
+ <symbol id="run" viewBox="0 0 24 24"><path d="M20.5 9a8.8 8.8 0 0 0-15-3L3 9m0-5v5h5M3.5 15a8.8 8.8 0 0 0 15 3l2.5-3m0 5v-5h-5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 5.1a1.5 1.5 0 0 1 2.2-1.3l11 6.9a1.5 1.5 0 0 1 0 2.6l-11 6.9a1.5 1.5 0 0 1-2.2-1.3z"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2zm0 20V12L3 7m9 5 9-5m-13.5-2.5 9 5"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+ <symbol id="signal" viewBox="0 0 24 24"><path d="M4 19v-2M9 19v-6m5 6V9m5 10V5" stroke-width="3"/></symbol>
+</svg>
+<header><div class="wrap top">
+ <a href="#desk" class="brand"><img src="/cat.svg" width="36" height="32" alt="">口袋打工人</a>
+ <nav aria-label="页面">
+  <button type="button" id="noteNav" data-mode="note" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4m4-9v14m4-16v18m4-15v12m4-9v6"/></svg>语音笔记</button>
+  <button type="button" id="agentNav" data-mode="room" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 14H9l-4 3v-3H3V4h14v10zM20 9h1v10h-2v3l-4-3h-5v-2"/></svg>Agent Room</button>
+  <a id="pluginsNav" href="#plugins" hidden><svg aria-hidden="true"><use href="#dashboard"/></svg>插件</a>
+  <a id="deskNav" href="#desk" aria-current="page"><svg><use href="#dashboard"/></svg>值班台</a>
+  <a id="ticketNav" href="#tickets" hidden><svg><use href="#ticketIcon"/></svg>开售提醒</a>
+  <a href="#logs" aria-label="运行记录"><svg><use href="#history"/></svg><span>运行记录</span></a>
+  <a href="#device" aria-label="设备详情"><svg><use href="#cpu"/></svg><span>设备详情</span></a>
+ </nav>
+ <div class="tools"><span class="wire" id="link"><i></i><span>连接中</span></span>
+ <button id="share" hidden><svg><use href="#mobile"/></svg><span>手机访问</span></button></div>
+</div></header>
+<main class="wrap" hidden id="console">
+ <div id="notice" role="status" hidden><span id="noticeText"></span><button hidden id="ack" data-action="ack">确认已读</button></div>
+ <div id="ticketAnnouncement" class="ticket-sr" role="status"></div>
+ <div id="ticketBanner" hidden><svg aria-hidden="true"><use href="#ticketBell"/></svg><span></span><a href="#tickets">查看提醒</a></div>
+ <section id="desk">
+  <section id="workspace" aria-labelledby="captureTitle" hidden>
+   <div id="capture">
+    <div id="captureLead">
+     <div aria-live="polite" aria-atomic="true">
+      <h1 id="captureTitle"></h1>
+      <p id="captureHint"></p>
+     </div>
+     <button id="captureSwitch" type="button"><span id="captureSwitchLabel"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+   <div id="writing">
+    <div id="relayInfo" hidden>
+     <div class="workspace-row">
+      <h2 id="relayTitle">模型接力</h2>
+      <details id="relaySetup">
+       <summary>配置模型</summary>
+       <div>
+        <p>在这台 Mac 的项目目录运行命令。各角色默认沿用主模型。下面以评审为例，也可以把 review 换成 propose（提案）或 deliver（交付）。</p>
+        <code>./model room status</code>
+        <code>./model room review codex &lt;模型ID&gt;</code>
+        <code>./model room review ollama &lt;模型名&gt;</code>
+        <code>./model room review default</code>
+        <p>最后一条命令可让评审重新跟随主模型。更换配置后会开启新话题。</p>
+       </div>
+      </details>
+     </div>
+     <ol id="relaySeats" aria-label="接力顺序"></ol>
+    </div>
+    <form id="writingForm">
+     <textarea id="writingText" rows="1" maxlength="2000" autocomplete="off" spellcheck="false" aria-describedby="writingPrivacy"></textarea>
+     <button id="writingSend" type="submit" disabled></button>
+    </form>
+    <p id="writingPrivacy"></p>
+    <p id="workspaceIssue" role="alert" hidden></p>
+   </div>
+   <div class="workspace-row" id="journalHead">
+    <h2 id="journalTitle"></h2>
+    <button id="newThread" type="button" hidden><svg aria-hidden="true"><use href="#ticketPlus"/></svg>新话题</button>
+   </div>
+   <div id="journal" aria-labelledby="journalTitle"></div>
+   <div id="nativeOffice" hidden>
+    <div class="workspace-row">
+     <h2>原生空间</h2>
+     <a href="http://127.0.0.1:4300/" target="_blank" rel="noopener noreferrer">打开原生空间<svg aria-hidden="true"><use href="#ticketOut"/></svg></a>
+    </div>
+    <p>这里仅读取原房间进度。上方的接力独立运行，不向原房间发消息或派任务。</p>
+   </div>
+  </section>
+  <details id="blueAssistant" hidden>
+   <summary>蓝键助手 <kbd>B1</kbd><span>语音问答和提醒</span></summary>
+  </details>
+  <div class="hero">
+   <canvas id="studio" width="254" height="108" data-mood="offline" aria-hidden="true"></canvas>
+   <div class="greeting">
+    <h1><span id="greeting">正在连接小移</span><svg id="glints" viewBox="0 0 35 33" aria-hidden="true"><path fill="#8e71d7" d="M11 5h3v6h3v3h6v3h-6v3h-3v6h-3v-6H8v-3H2v-3h6v-3h3zM26 0h2v4h4v2h-4v4h-2V6h-4V4h4zM26 21h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h1>
+    <div id="deviceStats">
+    <div class="uptime"><svg><use href="#clock"/></svg><span id="upLabel">本次已运行</span><time id="uptime">--:--:--</time></div>
+    <dl class="kpis"><div><dt>检查成功</dt><dd id="live">—</dd></div><div><dt>检查失败</dt><dd id="fail">—</dd></div><div><dt>未读提醒</dt><dd id="unread">—</dd></div></dl>
+    </div>
+   </div>
+   <div id="chatLead" hidden>
+    <div class="chat-provider">
+     <span id="chatModel"></span><span id="chatConnection"></span>
+    </div>
+    <h1 aria-live="polite">
+     <span id="chatReady">按住蓝色 <kbd>B1</kbd> 说话</span>
+     <span id="chatStage" hidden></span>
+     <svg id="chatWave" viewBox="0 0 30 28" aria-hidden="true"><path d="M3 11v6M9 6v16M15 2v24M21 8v12M27 11v6"/></svg>
+    </h1>
+    <p id="chatHint"></p>
+   </div>
+  </div>
+  <section id="chat" hidden aria-labelledby="chatTitle">
+   <div class="chat-tools">
+    <h2 id="chatTitle">当前对话</h2>
+    <button id="chatReset" type="button" disabled title="结束当前对话，清空本次上下文">
+     <svg aria-hidden="true"><use href="#ticketPlus"/></svg>新对话
+    </button>
+   </div>
+   <div id="chatExamples" hidden>
+    <p><b>试着问</b>「给我想个用压力传感器玩的游戏。」</p>
+    <p><b>接着问</b>「怎么玩才能让全家人都参加？」</p>
+   </div>
+   <div id="chatLatest" aria-live="polite" aria-atomic="true"></div>
+   <p id="chatIssue" role="status" hidden></p>
+   <details id="chatHistory" hidden><summary></summary><div></div></details>
+   <div id="chatVoice"></div>
+   <div class="chat-info">
+    <p id="chatPrivacy"></p>
+    <details id="chatModels">
+     <summary>切换模型</summary>
+     <div>
+      <p>在这台 Mac 的项目目录中运行一条命令。切换会清空当前对话。</p>
+      <dl>
+       <div><dt>Codex</dt><dd><code>./model codex</code></dd></div>
+       <div><dt>Ollama</dt><dd><code>./model ollama qwen3:4b</code></dd></div>
+       <div><dt>自定义</dt><dd><code>./model command 名称 /绝对路径/可执行文件</code></dd></div>
+       <div><dt>关闭对话</dt><dd><code>./model off</code></dd></div>
+      </dl>
+      <p>只使用可信程序，它会收到对话文字。按住 B1 说「你是什么模型」查询，或说「新对话」重新开始。</p>
+     </div>
+    </details>
+   </div>
+  </section>
+  <section id="room" hidden aria-labelledby="roomTitle">
+   <div class="room-line">
+    <svg class="room-cat" viewBox="0 0 30 22" shape-rendering="crispEdges" aria-hidden="true">
+     <path fill="#e6def8" d="M1 18h26v2H1z"/>
+     <path fill="#453454" d="M6 12h4V9h3V7h10v2h2v3h2v5h-2v2H6z"/>
+     <path fill="#a58bd9" d="M14 8h8v2h2v3h2v3h-3v2h-9z"/>
+     <path fill="#7053ad" d="M17 8h2v3h-2zm4 1h2v3h-2z"/>
+     <g class="room-head">
+      <path fill="#453454" d="M2 5h2v1h2v1h5V6h2V5h2v6h1v5h-2v2H3v-1H1v-6h1z"/>
+      <path fill="#c6afe9" d="M3 6h1v1h2v1h5V7h2V6h1v6h1v3h-2v2H4v-1H2v-4h1z"/>
+      <path fill="#9073c6" d="M7 8h2v2H7zm-4 4h1v1H3zm10 0h1v1h-1z"/>
+      <path fill="#fff4df" d="M5 14h2v-2h3v2h3v3H5z"/>
+      <path fill="#453454" d="M8 13h1v1H8zm-1 1h1v1H7zm2 0h1v1H9z"/>
+      <path class="room-awake" fill="#453454" d="M5 11h1v2H5zm6 0h1v2h-1z"/>
+      <path class="room-rest" fill="#453454" d="M4 12h3v1H4zm6 0h3v1h-3z"/>
+     </g>
+     <path fill="#453454" d="M4 16h4v3H4zm6 0h4v3h-4zm6-1h6v-2h3v4h-2v2h-7z"/>
+     <path fill="#fff4df" d="M5 17h2v1H5zm6 0h2v1h-2zm6-1h3v2h-3z"/>
+     <path fill="#bfa6e8" d="M20 16h3v-2h2v2h-2v2h-3z"/>
+     <path class="room-rest room-z" fill="#7053ad" d="M17 3h3v1h-1v1h-1v1h2v1h-3V5h1V4h-1zm5-3h5v1h-1v1h-1v1h-1v1h3v1h-5V4h1V3h1V2h1V1h-3z"/>
+    </svg>
+    <h2 id="roomTitle">AI 办公室 <span id="roomPresence" title="按本机房间记录中最近两分钟有活动的 AI 统计"></span></h2>
+    <p id="roomHint"></p>
+    <dl id="roomCounts">
+     <div><dt>待办</dt><dd id="roomTodo"></dd></div>
+     <div><dt>进行中</dt><dd id="roomDoing"></dd></div>
+     <div><dt>待验收</dt><dd id="roomReview"></dd></div>
+     <div><dt>卡住或退回</dt><dd id="roomBlocked"></dd></div>
+     <div><dt>已验收</dt><dd id="roomDone"></dd></div>
+    </dl>
+    <button id="roomToggle" aria-expanded="false" aria-controls="roomDetail">任务详情<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <div id="roomDetail" hidden>
+    <div class="room-meta"><b id="roomName"></b><span id="roomUpdated"></span></div>
+    <ul id="roomMembers" aria-label="成员"></ul>
+    <ul id="roomTasks" aria-label="任务"></ul>
+    <p id="roomEmpty" hidden>这里还没有任务。</p>
+   </div>
+  </section>
+  <section id="voice" hidden aria-label="本机语音助手">
+    <div class="voice-line">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+      <div><h2 id="voiceStatus" role="status">正在连接语音助手</h2>
+        <p id="voiceHint"></p></div>
+      <span>本机识别</span>
+    </div>
+    <p id="voiceReply" hidden role="status"></p>
+    <details id="voiceReminders" hidden><summary></summary><ul></ul></details>
+  </section>
+  <div id="monitors">
+  <div class="section-title"><h2>巡检任务</h2>
+    <div class="job-actions">
+    <button id="wxOpen" aria-haspopup="dialog" hidden>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16H8l-4 2 .9-3.6C3.1 13 2 11.1 2 9 2 5.6 5.6 3 10 3c3.9 0 7.1 2 7.9 5M22 15c0-3-2.9-5.4-6.4-5.4S9.2 12 9.2 15s2.9 5.5 6.4 5.5l1.9-.2 3.3 1.3-.7-2.7A5.3 5.3 0 0 0 22 15Z"/><path d="M7 8h.1m4.9 0h.1m1.6 6.8h.1m3.7 0h.1" stroke-width="2.4"/></svg>
+     <span>微信提醒</span></button>
+    <button id="demo" data-action="demo"><svg><use href="#play"/></svg><span>演示提醒</span></button>
+    </div>
+  </div>
+  <div id="statsDock" hidden></div>
+  <div class="jobs">
+   <article id="github">
+    <div class="job-head">
+     <svg class="job-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.65 22.51c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.36-3.91-1.36-.53-1.33-1.3-1.69-1.3-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.41.97.1-.76.41-1.28.74-1.57-2.58-.29-5.29-1.28-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.03 11.03 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.3 5.73.42.36.78 1.06.78 2.15v3.17c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg>
+     <h3>GitHub 服务状态</h3><span class="freq"><svg><use href="#clock"/></svg>每 5 分钟</span>
+    </div>
+    <div class="result"><span class="lamp"></span><strong>—</strong><small></small></div>
+    <div class="job-foot"><span>等待设备</span><button data-action="github" aria-label="立即检查 GitHub 服务状态"><svg><use href="#run"/></svg><span>立即检查</span></button></div>
+   </article>
+   <article id="requests">
+    <div class="job-head">
+     <svg class="job-icon cube" viewBox="0 0 24 24" aria-hidden="true"><use href="#box"/></svg>
+     <h3>Requests 版本</h3><span class="freq"><svg><use href="#clock"/></svg>每 15 分钟</span>
+    </div>
+    <div class="result"><strong>—</strong><small></small></div>
+    <div class="job-foot"><span>等待设备</span><button data-action="requests" aria-label="立即检查 Requests 版本"><svg><use href="#run"/></svg><span>立即检查</span></button></div>
+   </article>
+  </div>
+  <div class="section-title"><h2>最近动态</h2><a href="#logs">查看全部 <svg><use href="#arrow"/></svg></a></div>
+  <div class="list" id="latest"></div>
+  </div>
+ </section>
+ <section id="plugins" hidden>
+  <h1>插件</h1>
+  <a id="ticketPlugin" href="#tickets">
+   <svg aria-hidden="true"><use href="#ticketIcon"/></svg>
+   <div><h2>开售提醒</h2><p>查询公开场次，设置开售倒计时和提醒。</p></div>
+   <svg aria-hidden="true"><use href="#arrow"/></svg>
+  </a>
+ </section>
+ <section id="tickets" hidden aria-labelledby="ticketHeading">
+  <div class="tickets-heading page-title">
+   <div><h1 id="ticketHeading">开售提醒</h1><p>所有时间均为北京时间</p></div>
+   <button id="ticketNew" class="ticket-primary" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#ticketPlus"/></svg>新建提醒</button>
+  </div>
+  <p id="ticketIssue" role="alert" hidden></p>
+  <form id="ticketLookup" role="search" aria-label="查找开售场次">
+   <div class="lookup-line">
+    <label for="ticketQuery" class="ticket-sr">艺人、城市或大麦详情链接</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+    <input id="ticketQuery" type="search" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="艺人、城市或大麦详情链接" aria-describedby="ticketQueryNote" enterkeyhint="search">
+    <button class="ticket-primary" id="ticketFind" type="submit">更新日历</button>
+   </div>
+   <p id="ticketQueryNote">艺人和城市可用空格分开。关键词仅在本机匹配，淘票票需手动填写。</p>
+  </form>
+  <div id="ticketExplore" hidden>
+   <div class="found-head">
+    <h2 id="ticketFoundHeading">近期开售</h2>
+    <button id="ticketBack" type="button" hidden>返回近期</button>
+    <button id="ticketFold" type="button" aria-controls="ticketResults" aria-expanded="true">收起</button>
+   </div>
+   <p id="ticketFindNote" role="status" hidden></p>
+   <ul id="ticketResults" aria-labelledby="ticketFoundHeading"></ul>
+  </div>
+  <div id="ticketEmpty" hidden>
+    <svg class="tix-art" aria-hidden="true" viewBox="0 0 168 84" shape-rendering="crispEdges">
+     <g fill="#9980db"><path d="M18 7h3v5h5v3h-5v5h-3v-5h-5v-3h5zM148 50h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/><path fill="#f2a14b" d="M138 5h3v4h4v3h-4v4h-3v-4h-4V9h4zM12 63h3v4h4v3h-4v4h-3v-4H8v-3h4z"/></g>
+     <path fill="#d6ccf4" d="M33 76h97v3H33z"/>
+     <path fill="#483769" d="M32 23h98v3h4v16h-4v4h-3v7h3v4h4v16h-4v3H32v-3h-4V57h4v-4h3v-7h-3v-4h-4V26h4z"/>
+     <path fill="#a78ae7" d="M32 27h98v11h-4v4h-3v15h3v4h4v11H32V61h4v-4h3V42h-3v-4h-4z"/>
+     <path fill="#fff4d7" d="M35 27h60v45H35V61h4v-4h3V42h-3v-4h-4z"/>
+     <path fill="#ffb559" d="M32 27h3v11h-3zm0 34h3v11h-3zm15-6h34v4H47zm0 8h26v3H47z"/>
+     <path fill="#483769" d="M93 24h4v7h-4zm0 11h4v6h-4zm0 10h4v6h-4zm0 10h4v6h-4zm0 10h4v8h-4z"/>
+     <path fill="#fff" d="M104 36h2v26h-2zm4 0h4v26h-4zm6 0h2v26h-2zm4 0h2v26h-2z"/>
+     <image href="/cat.svg" x="41" y="3" width="47" height="42"/>
+     <path fill="#463657" d="M42 39h16v9H42zm30 0h16v9H72z"/><path fill="#ffc47f" d="M45 39h10v6H45zm30 0h10v6H75z"/>
+    </svg>
+    <h2>想看哪一场？</h2>
+    <p>输入艺人或城市，查找公开开票预告。<br>也可以贴入大麦详情链接，或手动新建提醒。</p>
+  </div>
+  <h2 id="ticketMine" hidden>我的提醒</h2>
+  <div id="ticketList"></div>
+  <p class="ticket-foot"><svg aria-hidden="true"><use href="#ticketBell"/></svg><span>关掉网页后也能提醒。请保持 Mac 唤醒、值班台运行，并允许系统通知。余票以官方页面为准。</span></p>
+ </section>
+ <section id="logs" hidden>
+  <div class="page-title"><h1>运行记录</h1><p>从本次网页服务启动起，保留最近 100 条记录。</p></div>
+  <div id="filters" role="group" aria-label="按记录筛选"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="github">GitHub</button><button data-filter="requests">Requests</button><button data-filter="device">设备与演示</button><button data-filter="fail">失败</button></div>
+  <div class="list" id="all"></div>
+ </section>
+ <section id="device" hidden>
+   <div class="page-title"><h1>设备详情</h1><p id="received"></p></div>
+   <div class="details">
+     <article><h2><svg><use href="#cpu"/></svg>主控白板</h2><dl>
+      <div><dt>型号</dt><dd>NUCLEO-F413ZH</dd></div><div><dt>USB 连接</dt><dd id="usb"></dd></div><div><dt>OLED 屏幕</dt><dd id="oled"></dd></div><div><dt>当前页面</dt><dd id="page"></dd></div><div><dt>压力片 ADC 读数</dt><dd id="pad"></dd></div>
+     </dl></article>
+     <article><h2><svg><use href="#signal"/></svg>4G 通信黑板</h2><dl>
+      <div><dt>型号</dt><dd>移远 EC200U</dd></div><div><dt>最近一次请求</dt><dd id="lte"></dd></div><div><dt>GitHub 状态</dt><dd id="gh"></dd></div><div><dt>Requests 版本</dt><dd id="ver"></dd></div><div><dt>数据来源</dt><dd>白板 USB 串口</dd></div>
+     </dl></article>
+   </div>
+   <p class="note">白板独立执行巡检。网页需要这台电脑保持运行并通过 USB 连接白板。压力片显示原始采样值，量程为 0 至 4095。</p>
+ </section>
+</main>
+<section id="access" hidden>
+ <img src="/cat.svg" width="54" alt=""><h1>连接值班台</h1>
+ <p>在电脑上打开“手机访问”，扫码或输入六位连接码。</p>
+ <form><input id="pin" aria-label="六位连接码" required type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" placeholder="000000"><button>连接设备</button></form>
+ <p role="alert" id="pairError"></p>
+</section>
+<dialog id="ticketForm" class="ticket-dialog" aria-labelledby="ticketFormTitle">
+ <form id="ticketEditor" novalidate>
+  <h2 id="ticketFormTitle">新建开售提醒</h2>
+  <p id="ticketImport" hidden></p>
+  <button type="button" class="ticket-close" aria-label="关闭新建或编辑提醒"><svg><use href="#close"/></svg></button>
+  <label for="ticketTitle">演出或电影名称</label>
+  <input id="ticketTitle" autocomplete="off" maxlength="60" required placeholder="例如，周末音乐会 · 深圳站">
+  <label for="ticketUrl">官方购票链接</label>
+  <input id="ticketUrl" type="url" inputmode="url" spellcheck="false" autocomplete="off" maxlength="1024" required placeholder="粘贴大麦或淘票票的 HTTPS 链接" aria-describedby="ticketLinkNote">
+  <small id="ticketLinkNote">请使用公开详情页链接，勿粘贴登录、订单或支付链接。</small>
+  <div class="ticket-dates">
+   <div><label for="ticketDate">开售日期</label><input id="ticketDate" type="date" max="2099-12-31" required></div>
+   <div><label for="ticketTime">开售时间（北京时间）</label><input id="ticketTime" type="time" step="60" required></div>
+  </div>
+  <label for="ticketLead">本机提醒时间</label>
+  <select id="ticketLead">
+   <option value="0">仅开售时</option><option value="1">提前 1 分钟和开售时</option><option value="5">提前 5 分钟和开售时</option>
+   <option value="10" selected>提前 10 分钟和开售时</option><option value="30">提前 30 分钟和开售时</option><option value="60">提前 1 小时和开售时</option>
+  </select>
+  <small id="ticketScheduleNote">仅在本机提醒，不会自动下单。</small>
+  <p id="ticketFormError" class="ticket-problem" role="alert" tabindex="-1" hidden></p>
+  <div class="ticket-actions"><button type="button" class="ticket-cancel">取消</button><button type="submit" class="ticket-primary" id="ticketSave">保存提醒</button></div>
+ </form>
+</dialog>
+<template id="ticketMatch">
+ <li class="found-row">
+  <div class="found-sale"><strong></strong><span></span></div>
+  <div class="found-event">
+   <h3></h3>
+   <p class="found-show"></p>
+   <p class="found-source"><a target="_blank" rel="noopener noreferrer"></a><a class="calendar-source" href="https://piao.renyiu.com/" target="_blank" rel="noopener noreferrer" hidden>昱见LIVE 日历 ↗</a><span></span></p>
+  </div>
+  <button type="button" aria-haspopup="dialog" data-use-ticket>设提醒</button>
+ </li>
+</template>
+<dialog id="ticketConfirm" class="ticket-dialog" aria-labelledby="ticketConfirmTitle">
+ <h2 id="ticketConfirmTitle">删除这条提醒？</h2>
+ <p id="ticketRemoveDetail"></p>
+ <p id="ticketRemoveError" class="ticket-problem" role="alert" hidden></p>
+ <div class="ticket-actions"><button type="button" class="ticket-cancel" autofocus>保留</button><button id="ticketRemove">删除提醒</button></div>
+</dialog>
+<template id="ticketRow">
+ <article class="ticket-row">
+  <div class="ticket-body">
+   <div class="ticket-stamp"><b></b><time></time></div>
+   <h2></h2>
+   <p class="ticket-fact"></p>
+   <div class="ticket-controls">
+    <button data-ticket="edit">编辑</button>
+    <button data-ticket="delete">删除</button>
+    <button data-ticket="ack" hidden><svg><use href="#ok"/></svg>已知晓</button>
+   </div>
+  </div>
+  <div class="ticket-stub">
+    <span></span>
+    <strong data-ticket="countdown" role="timer"></strong>
+    <a data-ticket="open" class="ticket-primary" target="_blank" rel="noopener noreferrer"><span></span><svg aria-hidden="true"><use href="#ticketOut"/></svg></a>
+  </div>
+ </article>
+</template>
+<dialog id="pair" aria-labelledby="pairTitle">
+ <div class="dialogue"><button id="closePair" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <h2 id="pairTitle">手机访问</h2><p id="pairInfo">手机与电脑连上同一个 Wi-Fi 后，扫码打开值班台。</p>
+ <div id="pairDetails" hidden><div id="qrSlot"></div><div class="url"><span id="url"></span><button id="copy" aria-label="复制网址"><svg><use href="#copy"/></svg></button></div>
+ <div class="code">连接码 <strong id="code"></strong></div><small>每个码限用一次，5 分钟内有效</small></div>
+ </div>
+</dialog>
+<dialog id="wx" aria-labelledby="wxTitle">
+ <div class="wx-body">
+  <button id="wxClose" aria-label="关闭微信提醒"><svg><use href="#close"/></svg></button>
+  <h2 id="wxTitle">微信提醒</h2>
+  <p id="wxIntro">用微信 ClawBot 接收小移发来的消息。</p>
+  <div id="wxSetup">
+   <h3><span>1</span>绑定微信 ClawBot</h3>
+   <p>打开 <a href="https://www.pushplus.plus/uc-channel.html" target="_blank" rel="noopener noreferrer">PushPlus 渠道配置 ↗</a>，选择「微信 ClawBot」扫码绑定。每个微信号只能绑定一个 ClawBot。给机器人发一句“你好”，再回到 PushPlus 点「我已发送」。</p>
+   <h3><span>2</span><label for="wxToken">填入消息令牌</label></h3>
+   <p>在 <a href="https://www.pushplus.plus/uc-token.html" target="_blank" rel="noopener noreferrer">消息令牌管理 ↗</a> 新增专用消息 token，复制到下方。</p>
+   <input id="wxToken" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="粘贴 PushPlus 消息 token" aria-describedby="wxLife">
+   <small id="wxLife">令牌只保存在白板内存中，重启后需重新填写。保存不会发送消息。</small>
+  </div>
+  <div id="wxPreview" hidden>
+   <div class="wx-message"><img src="/cat.svg" width="32" height="32" alt=""><div><strong>口袋打工人</strong><p>这是一条测试消息。收到后，请回到值班台开启变化提醒。</p></div></div>
+   <p id="wxScope">点击「发送测试」后，白板通过 4G 将令牌和上方消息交给 PushPlus，仅发给你绑定的微信。</p>
+  </div>
+  <div id="wxActive" hidden>
+   <p>白板会通过 4G 将令牌及变化前后的值发给 PushPlus，推送到你绑定的微信。可随时关闭，白板重启后自动清除令牌。</p>
+   <ul><li>GitHub 服务状态变化</li><li>Requests 发布版本变化</li></ul>
+  </div>
+  <p id="wxStatus" role="status"></p>
+  <p id="wxError" role="alert"></p>
+  <div class="wx-actions">
+    <button data-wx="set" class="primary">保存到白板</button>
+    <button data-wx="test" class="primary" hidden>发送测试</button>
+    <button data-wx="enable" class="primary" hidden>我已收到，开启变化提醒</button>
+    <button data-wx="disable" hidden>关闭变化提醒</button>
+    <button data-wx="clear" hidden>清除令牌</button>
+  </div>
+  <div class="wx-foot">每收到 10 条推送或每过 24 小时，需再给机器人发一句话。<a href="https://pushplus.plus/doc/channel/clawbot.html" target="_blank" rel="noopener noreferrer">查看说明 ↗</a></div>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

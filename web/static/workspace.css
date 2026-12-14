@@ -1,0 +1,182 @@
+/* Two buttons select the physical input mode. Other links only change the view. */
+.has-workspace #ticketNav{display:none}
+.has-workspace nav{gap:23px}
+.has-workspace nav button{
+ position:relative;background:none;border:0;border-radius:0;padding:0 2px;color:#626174;
+ white-space:nowrap;font:inherit;font-weight:500
+}
+.has-workspace nav button[aria-current]{color:var(--violet);font-weight:650}
+.has-workspace nav button[aria-current]::after{
+ content:"";position:absolute;height:3px;inset:auto 0 0;background:#8263d0;border-radius:3px 3px 0 0
+}
+.has-workspace nav button:hover:not(:disabled){background:none;color:var(--violet)}
+.has-workspace nav button:disabled{opacity:.55}
+#workspace{overflow-wrap:anywhere;--edge:3.5%}
+#workspace button,#blueAssistant summary{min-height:44px}
+#capture{
+ position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;
+ min-height:228px;border-radius:16px 16px 0 0;background:#ede9fc
+}
+#capture #studio{right:0;bottom:0;height:auto;width:min(55%,559px);mask-composite:add;
+ mask-image:linear-gradient(to right,transparent,black 38%)}
+#captureLead{margin:0 var(--edge);padding:23px 0 15px;width:46%;max-width:435px}
+#captureTitle{font-size:30px;letter-spacing:-.025em;text-wrap:balance}
+#capture[data-state=listen] h1{color:#1d52bc}
+#captureHint{color:#51496a;margin:11px 0 7px;line-height:1.75;white-space:pre-line;text-wrap:pretty;max-width:25em}
+#captureSwitch{
+ background:none;border:0;padding:0 3px 0 0;color:#50378f;font-weight:600;gap:4px;
+ text-align:left;border-radius:0;font-size:14px
+}
+#captureSwitch:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+#captureSwitch svg{width:16px}
+#writing{background:white;padding:20px var(--edge) 17px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
+#writingForm{display:flex;align-items:end;gap:12px}
+#writingText{
+ flex:1;min-width:0;display:block;min-height:46px;line-height:1.6;max-height:170px;
+ resize:none;padding:10px 14px;border-radius:9px;border:1px solid #cdcbdc;
+ color:var(--ink);background:white;font:inherit;caret-color:var(--purple)
+}
+#writingText:focus{outline:2px solid #8b73d5;outline-offset:1px}
+#writingText::placeholder{color:#706c80}
+#writingSend{min-height:46px;background:var(--violet);border-color:var(--violet);color:white;padding:0 22px}
+#writingSend:hover:not(:disabled){background:#513399;color:white}
+#writingSend:disabled{background:#edeaf5;border-color:#edeaf5;color:#69627e;opacity:1}
+#writingPrivacy,#nativeOffice>p{font-size:13px;color:#646077;line-height:1.7;margin-top:10px}
+#workspaceIssue,.entry-issue{font-size:14px;color:var(--danger);margin-top:9px}
+.workspace-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#relayInfo{margin:-8px 0 15px}
+#relayTitle{font-size:16px;letter-spacing:0}
+#relaySetup{color:#555169}
+#relaySetup[open]{width:100%}
+#relaySetup[open] div{margin-bottom:16px}
+#relaySetup p{font-size:14px}
+#relaySetup code{display:block;margin-top:4px;font-size:14px}
+#relaySeats{
+ padding:0;list-style:none;margin:3px 0 0;display:flex;gap:12px;align-items:baseline;
+ font-size:14px;flex-wrap:wrap
+}
+#relaySeats li{display:flex;gap:8px;align-items:baseline;min-width:0}
+#relaySeats li+li::before{
+ content:'';width:6px;height:6px;transform:rotate(-45deg);flex:none;
+ border-bottom:2px solid #9189a6;border-right:2px solid #9189a6;margin-right:9px;align-self:center
+}
+#relaySeats span{color:#5e5772}
+#journalHead,#nativeOffice>.workspace-row{margin:22px 0 10px;min-height:37px}
+#newThread{border-color:#d6cbef;color:var(--violet);gap:5px}
+.journal-entry,.journal-empty,#blueAssistant,#ticketPlugin{
+ border:1px solid var(--line);background:white;border-radius:14px
+}
+.journal-entry+.journal-entry{margin-top:10px}
+.journal-empty{padding:25px var(--edge);color:var(--dim)}
+#journal>h2{font-size:17px;margin:26px 0 12px}
+#workspace summary,#blueAssistant>summary{
+ display:flex;align-items:center;cursor:pointer;list-style:none;gap:12px;min-height:44px
+}
+#workspace summary:hover,#blueAssistant>summary:hover{color:var(--violet)}
+#workspace summary::-webkit-details-marker,#blueAssistant>summary::-webkit-details-marker{display:none}
+#workspace summary::after,#blueAssistant>summary::after{
+ content:'';width:7px;height:7px;flex:none;border-right:1.5px solid currentColor;
+ border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-right:2px
+}
+#workspace details[open]>summary::after,#blueAssistant[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#relaySetup summary,#nativeOffice a{font-size:14px;gap:6px;color:var(--violet)}
+#relaySetup summary{width:max-content}
+#journal summary{padding:17px var(--edge);gap:16px}
+#journal summary span,#journal summary small{font-size:13px;color:#686278;font-variant-numeric:tabular-nums;white-space:nowrap}
+#journal summary strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:570}
+#journal .journal-entry[open] summary strong{visibility:hidden}
+#journal .journal-entry[data-status=error] small{color:var(--danger)}
+#journal .journal-entry[data-status=running] small{color:var(--violet)}
+#journal .journal-entry[data-status=done] small{color:#17694d}
+.entry-body{padding:0 var(--edge) 8px}
+.entry-body h3{font-size:14px;font-weight:650;color:#5d418f;margin:14px 0 3px}
+.entry-body h3:first-child{margin-top:0;color:#545066}
+.entry-body h3 span{color:#656079;margin-left:11px;font-size:13px;font-weight:450}
+.entry-body p{white-space:pre-wrap;line-height:1.75;max-width:80ch}
+.entry-actions{
+ margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:5px
+}
+.entry-actions button{background:none;padding:0;border:0;color:#5e566e;font-size:14px}
+.entry-actions button:first-child{color:var(--violet)}
+.entry-actions button:last-child{margin-left:auto}
+.entry-actions button:last-child:hover:not(:disabled){color:var(--danger)}
+#nativeOffice>.workspace-row{margin-bottom:0}
+#nativeOffice a{display:inline-flex;align-items:center;min-height:44px}
+#nativeOffice a svg{width:15px}
+#nativeOffice>p{margin-top:0}
+#nativeOffice #room{margin-top:10px;border:1px solid var(--line);border-radius:14px}
+#blueAssistant{margin-top:20px;overflow-wrap:anywhere}
+#blueAssistant>summary{padding:14px 3.5%;font-weight:600}
+#blueAssistant>summary span{color:#686379;font-size:13px;font-weight:450;margin-right:auto}
+#blueAssistant>summary kbd{font:inherit;color:#1c57be;font-size:13px;font-weight:650}
+#blueAssistant .hero{border-radius:0;min-height:0;height:auto;padding:18px 3.5%;background:#f4f2fc}
+#blueAssistant #chatLead{width:100%;margin:0;padding:0;max-width:none}
+#blueAssistant #chatLead h2{display:flex;align-items:center;gap:10px;font-size:20px;margin:10px 0}
+#blueAssistant #chat{border:0;padding-inline:3.5%}
+#plugins h1{font-size:28px;margin-bottom:18px}
+#ticketPlugin{display:flex;align-items:center;gap:18px;padding:15px 22px}
+#ticketPlugin h2{font-size:17px}
+#ticketPlugin p{font-size:14px;color:var(--dim);margin-top:3px}
+#ticketPlugin svg:first-child{width:28px;height:28px;color:var(--purple)}
+#ticketPlugin svg:last-child{margin-left:auto}
+#ticketPlugin:hover{border-color:#bdafde}
+@media(max-width:1090px){
+ .has-workspace nav{gap:16px}
+ .has-workspace nav svg{display:none}
+ #capture{min-height:202px}
+ #capture #studio{width:min(57%,515px);height:auto}
+ #captureTitle{font-size:26px}
+}
+@media(max-width:900px){
+ .has-workspace nav{gap:13px}
+ .has-workspace nav button,.has-workspace nav a{font-size:14px}
+ .has-workspace #share{width:44px;min-height:44px;font-size:14px;padding:0;gap:0}
+ .has-workspace #share span{display:none}
+ #capture #studio{height:100%;width:auto;right:-60px;mask-image:linear-gradient(to right,transparent 14%,black 40%)}
+ #captureLead{width:48%}
+ #captureTitle{font-size:23px}
+ #captureHint{font-size:14px}
+}
+@media(max-width:760px){
+ .has-workspace .wrap{width:calc(100% - 32px)}
+ .has-workspace .top{height:auto;padding-top:8px;gap:0;flex-wrap:wrap}
+ .has-workspace nav{width:100%;order:3;justify-content:space-between;gap:3px;height:48px;margin-top:4px}
+ .has-workspace nav a,.has-workspace nav button{padding:0;gap:4px}
+ .has-workspace nav a[href="#logs"],.has-workspace nav a[href="#device"]{gap:0;justify-content:center;width:44px}
+ .has-workspace nav a[aria-label] span{display:none}
+ .has-workspace nav:has(#ticketNav) a[href="#logs"] svg,.has-workspace nav:has(#ticketNav) a[href="#device"] svg{display:block;width:18px;height:18px}
+ #workspace{--edge:17px}
+ #capture{min-height:0;align-items:flex-start}
+ #captureLead{width:100%;margin:0;padding:19px var(--edge) min(43vw,188px);max-width:none}
+ #captureTitle{font-size:24px}
+ #captureHint{margin:6px 0 0;max-width:none}
+ #capture #studio{height:auto;width:min(106%,512px);right:0;
+  mask-image:linear-gradient(to bottom,transparent 0,black 23%),linear-gradient(to right,transparent 0,black 24%);mask-composite:intersect}
+ #writing{padding-block:15px}
+ #writingForm{gap:8px}
+ #writingSend{padding:0 12px}
+ #writingText{font-size:16px}
+ #writingPrivacy,#nativeOffice>p{font-size:12px}
+ #relaySeats{display:grid;gap:4px}
+ #relaySeats li+li::before{display:none}
+ #relaySeats b{flex:none}
+ #journal summary{padding-block:14px;gap:9px}
+ .entry-actions{gap:12px}
+ #ticketPlugin{padding:15px 16px;gap:14px}
+}
+@media(max-width:400px){
+ #workspace{--edge:14px}
+ #writingSend{padding:0 9px;font-size:13px}
+ #writingText{padding-inline:9px}
+ #blueAssistant>summary{gap:7px}
+ .entry-actions{gap:8px}
+ .entry-actions button{font-size:13px}
+}
+@media(max-width:355px){
+ .has-workspace .wrap{width:calc(100% - 24px)}
+ #captureTitle{font-size:21px}
+ .has-workspace nav a[href="#logs"],.has-workspace nav a[href="#device"]{width:32px}
+ .has-workspace nav button{font-size:13px}
+ #journal summary span{font-size:12px}
+ #blueAssistant>summary span{font-size:12px}
+}
